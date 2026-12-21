@@ -38,13 +38,13 @@ stepping.
 
 What happens next depends on the disk:
 
-- **Identified.** The whole disk is read with that layout and opens as an
+- Identified. The whole disk is read with that layout and opens as an
   ordinary pane. Browse, add, rename, delete and undo work as for any image.
-- **Not identified.** Sectors were found but match no single layout, or a DFS
+- Not identified. Sectors were found but match no single layout, or a DFS
   catalogue gives no track count. You are asked to choose the format and the
   head stepping. A wrong choice only produces an unreadable pane; the disk is
   not changed.
-- **Unformatted.** No sector headers were found. You are asked whether to
+- Unformatted. No sector headers were found. You are asked whether to
   format the disk, and with which layout and title. Formatting needs the
   confirmation box ticked, and declining writes nothing.
 
