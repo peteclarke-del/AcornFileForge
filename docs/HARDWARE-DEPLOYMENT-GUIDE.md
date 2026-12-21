@@ -61,9 +61,9 @@ A matched DAT and DSC pair becomes:
 
 ```text
 SD-CARD/
-└── BeebSCSI0/
-    ├── scsi0.dat
-    └── scsi0.dsc
+    BeebSCSI0/
+        scsi0.dat
+        scsi0.dsc
 ```
 
 The disposable DAT copy is normalised to the DSC geometry, its old-ADFS
