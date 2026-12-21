@@ -22,7 +22,7 @@ that match the running frontend.
 | Edit BASIC, command files, machine code, archives or binary data | [File editor and code analysis](FILE-EDITOR-GUIDE.md) |
 | Inspect, preserve or edit load and execution addresses | [Acorn file catalogue metadata](FILE-METADATA-GUIDE.md) |
 | Inspect, compare, build, patch or program ROM and ROMFS images | [ROM image handbook](ROM-GUIDE.md) |
-| Build and validate a release | [Release checklist](RELEASE-CHECKLIST.md) |
+| Build and validate a release | [Release checklist](RELEASE-GATE.md) |
 | Review the stable 1.3.0 release | [Acorn File Forge 1.3.0 notes](releases/1.3.0.md) |
 | Contribute code or documentation | [Contribution guide](../CONTRIBUTING.md) |
 | Understand maintainership and project decisions | [Project governance](../GOVERNANCE.md) |
@@ -35,7 +35,7 @@ that match the running frontend.
 | Review the Oaknut FileCore integration and format limits | [Oaknut FileCore support](OAKNUT-FILECORE-SUPPORT.md) |
 | Automate creation, validation, imports, menus, comparison and patching | [Headless CLI and deterministic recipes](CLI-GUIDE.md) |
 | Catalogue owned images and find cross-image duplicates or missing titles | [Private collection catalogue](COLLECTION-GUIDE.md) |
-| Find possible lives, energy, timer or collision modifications in game code | [Cheat-candidate analysis](CHEAT-ANALYSIS-GUIDE.md) |
+| Find possible lives, energy, timer or collision modifications in game code | [Cheat-candidate analysis](CHEAT-CANDIDATES.md) |
 | Complete a task while the application is open | Select **Help** in the application header |
 
 ## Capability map
@@ -94,7 +94,7 @@ code. Proven machine-code changes can be saved as exact-hash guarded patches;
 the host-private library matches the complete file hash and original bytes,
 then applies through an automatic checkpoint. Runtime observations remain
 tester supplied until managed watchpoint correlation is complete. See the
-[cheat analysis guide](CHEAT-ANALYSIS-GUIDE.md).
+[cheat analysis guide](CHEAT-CANDIDATES.md).
 
 ### Build and maintain menus
 
