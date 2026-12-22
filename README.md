@@ -175,23 +175,23 @@ the reusable release checklist.
 - The [documentation index](docs/README.md) is the quickest route to the right
   operational, media, editor, ROM, firmware or release reference.
 - This README is the complete product, workflow and format guide.
-- The [ROM image handbook](docs/ROM-GUIDE.md) is the deeper technical reference
+- The [ROM image handbook](docs/rom.md) is the deeper technical reference
   for bank layouts, decoded structures, ROM Workbench, patches and programmers.
-- The [file editor and code analysis handbook](docs/FILE-EDITOR-GUIDE.md) covers
+- The [file editor and code analysis handbook](docs/file-editor.md) covers
   content detection, BASIC and script editing, source transformations,
   disassembly projects, archives, synchronized bytes and emulator hand-off.
 - The [installation guide](docs/INSTALLATION.md) covers Docker, Debian packages,
   Raspberry Pi builds, updates, retained sessions and common failures.
 - The [Linux desktop guide](docs/LINUX-DESKTOP.md) covers the GTK application,
   native file handling, XDG storage and emulator configuration.
-- The [physical floppy guide](docs/PHYSICAL-FLOPPY-GUIDE.md) covers optional
+- The [physical floppy guide](docs/physical-floppy.md) covers optional
   Greaseweazle setup, opening a disk in a drive as a pane (format detection,
   formatting a blank disk, explicit write-back), supported images,
   verification and safe cancellation.
 - The [platform contract](docs/PLATFORM-CONTRACT.md) defines the mandatory
   parity boundary between browser and native hosts.
-- The [headless CLI guide](docs/CLI-GUIDE.md) covers automation, stable JSON results, dry-runs and deterministic recipes.
-- The [private collection guide](docs/COLLECTION-GUIDE.md) covers web and Linux
+- The [headless CLI guide](docs/cli.md) covers automation, stable JSON results, dry-runs and deterministic recipes.
+- The [private collection guide](docs/collection.md) covers web and Linux
   desktop indexing, stale revisions, reports, backups and privacy boundaries.
 - The [cheat-candidate analysis guide](docs/CHEAT-CANDIDATES.md) covers BASIC and machine-code evidence, confidence, online references and safe emulator verification.
 - The [release checklist](docs/RELEASE-GATE.md) defines the generated-media, fault-injection, benchmark, browser and real-hardware gates.
@@ -970,7 +970,7 @@ instruction still opens its bytes at the matching Hex offset.
 ![Annotated 6502 disassembly with byte, instruction and comment columns](app/static/help/file-editor-disassembly.png)
 
 The complete operational and technical reference is in the
-[file editor and code analysis handbook](docs/FILE-EDITOR-GUIDE.md).
+[file editor and code analysis handbook](docs/file-editor.md).
 
 The BASIC editor accepts complete numbered lines, so you can insert a line by
 typing its number or remove it by deleting the line. Every displayed line has
@@ -1250,7 +1250,7 @@ MMFS uses a root `BEEB.MMB`; BeebSCSI uses the matched
 `BeebSCSI0/scsi0.dat` and `scsi0.dsc` layout; Pi1MHz produces a merge tree that
 does not replace firmware or configuration; RISC OS packages retain controller
 attachment as an explicit manual step. The complete procedure and limits are
-in the [hardware deployment guide](docs/HARDWARE-DEPLOYMENT-GUIDE.md).
+in the [hardware deployment guide](docs/hardware-deployment.md).
 
 **Find duplicates / variants** uses full SHA-256 hashes for byte-identical
 content and a conservative normalised-title comparison for likely release or
@@ -1576,7 +1576,7 @@ DAT saves continue to include the required matching DSC geometry file.
   RISC OS-style FileCore entry it also explains that the words can encode the
   filetype and timestamp. The edit changes catalogue metadata in place and
   does not rewrite the file payload.
-- Read the [catalogue metadata guide](docs/FILE-METADATA-GUIDE.md) for the
+- Read the [catalogue metadata guide](docs/file-metadata.md) for the
   format-specific representation, `.inf` syntax, metadata priority and a
   practical verification checklist.
 
@@ -1794,7 +1794,7 @@ has been produced. This matters because an apparently normal catalogue can
 coexist with non-sector protection data that a filesystem editor cannot
 represent.
 
-See the [HFE, SCP and HxCFE guide](docs/HFE-HXC-GUIDE.md) for the complete opening,
+See the [HFE, SCP and HxCFE guide](docs/hfe-hxc.md) for the complete opening,
 creation, guarded-save, package-layout and troubleshooting procedures.
 
 ## SCP flux captures and exporting to another format
@@ -1829,7 +1829,7 @@ media has no compatible target:
 
 Other ADFS geometries and BeebSCSI DAT/DSC pairs only offer the native sector
 export, since HxCFE has no blank flux layout for those geometries. See the
-[HFE, SCP and export guide](docs/HFE-HXC-GUIDE.md) for the complete procedure.
+[HFE, SCP and export guide](docs/hfe-hxc.md) for the complete procedure.
 
 ## Converting between DFS and ADFS
 
@@ -1868,7 +1868,7 @@ final bank is preserved and reported by the health check.
 
 ![ROM bank inventory with decoded address, identity, purpose and utilisation](app/static/help/rom-pane.png)
 
-The dedicated [ROM image handbook](docs/ROM-GUIDE.md) contains the complete
+The dedicated [ROM image handbook](docs/rom.md) contains the complete
 field reference, supported layouts, Workbench instructions, physical programmer
 transform order, patch safeguards and troubleshooting guide. The summary below
 is enough for normal use.

@@ -243,7 +243,7 @@ and ARM, big-endian for 68000.
 
 For file-level disassembly, bookmarks, synchronized bytes, region
 classification and emulator hand-off, see the
-[file editor and code analysis handbook](FILE-EDITOR-GUIDE.md).
+[file editor and code analysis handbook](file-editor.md).
 
 ### Compare and guarded patches
 
