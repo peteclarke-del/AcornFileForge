@@ -23,7 +23,7 @@ that match the running frontend.
 | Inspect, preserve or edit load and execution addresses | [Acorn file catalogue metadata](file-metadata.md) |
 | Inspect, compare, build, patch or program ROM and ROMFS images | [ROM image handbook](rom.md) |
 | Build and validate a release | [Release checklist](RELEASE-GATE.md) |
-| Review the stable 1.3.0 release | [Acorn File Forge 1.3.0 notes](releases/1.3.0.md) |
+| Review the stable 1.3.1 release | [Acorn File Forge 1.3.1 notes](releases/1.3.1.md) |
 | Contribute code or documentation | [Contribution guide](../CONTRIBUTING.md) |
 | Understand maintainership and project decisions | [Project governance](../GOVERNANCE.md) |
 | Report a vulnerability | [Security policy](../SECURITY.md) |
