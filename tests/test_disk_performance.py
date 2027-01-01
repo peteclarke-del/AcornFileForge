@@ -378,19 +378,11 @@ class DiskPerformanceTests(unittest.TestCase):
 
             service.adfs_mount = adfs_mount
 
-            cli = types.ModuleType("oaknut.disc.cli")
-            cli._collect_copy_items = lambda *_args, **_kwargs: []
-            cli._ensure_dir_chain = lambda *_args, **_kwargs: None
-            cli._file_item = lambda *_args, **_kwargs: {}
-            cli._in_global_storage_order = lambda _mount, items: items
-            cli._walk_post_order_mount = lambda *_args, **_kwargs: []
-            cli._write_copy_item = lambda *_args, **_kwargs: None
             mount = types.ModuleType("oaknut.disc.mount")
             mount.resolve_mount = resolve_mount
             modules = {
                 "oaknut": types.ModuleType("oaknut"),
                 "oaknut.disc": types.ModuleType("oaknut.disc"),
-                "oaknut.disc.cli": cli,
                 "oaknut.disc.mount": mount,
             }
             completed = []
@@ -452,19 +444,11 @@ class DiskPerformanceTests(unittest.TestCase):
 
             service.adfs_mount = adfs_mount
 
-            cli = types.ModuleType("oaknut.disc.cli")
-            cli._collect_copy_items = lambda *_args, **_kwargs: []
-            cli._ensure_dir_chain = lambda *_args, **_kwargs: None
-            cli._file_item = lambda *_args, **_kwargs: {}
-            cli._in_global_storage_order = lambda _mount, items: items
-            cli._walk_post_order_mount = lambda *_args, **_kwargs: []
-            cli._write_copy_item = lambda *_args, **_kwargs: None
             mount = types.ModuleType("oaknut.disc.mount")
             mount.resolve_mount = resolve_mount
             modules = {
                 "oaknut": types.ModuleType("oaknut"),
                 "oaknut.disc": types.ModuleType("oaknut.disc"),
-                "oaknut.disc.cli": cli,
                 "oaknut.disc.mount": mount,
             }
 

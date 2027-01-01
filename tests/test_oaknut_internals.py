@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from app import oaknut_internals
+from app.errors import DiskError
 
 
 APP_ROOT = Path(__file__).resolve().parent.parent / "app"
@@ -27,51 +28,110 @@ def _private_oaknut_imports(source: Path) -> list[str]:
 
 
 class OaknutAdapterTests(unittest.TestCase):
-    """The borrowed private API must stay real, named, and contained."""
+    """The adapter must rest on Oaknut's public copy API and stay contained."""
 
-    def test_every_borrowed_symbol_exists_in_the_pinned_release(self) -> None:
-        """An Oaknut upgrade that drops a private name fails here, not in front of a user."""
-        from oaknut.disc import cli
+    def test_the_adapter_imports_no_private_oaknut_name(self) -> None:
+        """An Oaknut upgrade cannot break a name the adapter never borrowed."""
+        self.assertEqual(_private_oaknut_imports(ADAPTER), [])
 
-        for name in oaknut_internals.BORROWED_SYMBOLS:
-            with self.subTest(symbol=name):
-                self.assertTrue(
-                    hasattr(cli, name),
-                    f"oaknut.disc.cli no longer provides {name}; the pinned "
-                    "version has changed and app/oaknut_internals.py needs review",
+    def test_the_public_copy_api_is_present_in_the_pinned_release(self) -> None:
+        from oaknut.filesystem import copy
+
+        for name in ("plan_copy", "apply_copy", "CopyPlan", "FileCopy", "DirectoryCopy"):
+            with self.subTest(name=name):
+                self.assertIn(name, copy.__all__)
+
+    def _adfs_image(self, directory: Path, name: str, files: dict[str, bytes]):
+        from oaknut.adfs import ADFS, ADFS_S
+
+        path = directory / name
+        with ADFS.create_file(path, ADFS_S) as disc:
+            root = disc.root
+            for leaf, data in files.items():
+                (root / leaf).write_bytes(data)
+        return path
+
+    def test_a_tree_copy_keeps_acorn_addresses_and_order(self) -> None:
+        import tempfile
+
+        from oaknut.disc.mount import resolve_mount
+
+        with tempfile.TemporaryDirectory() as raw:
+            directory = Path(raw)
+            source = self._adfs_image(directory, "a.adl", {"ALPHA": b"one", "BETA": b"two"})
+            target = self._adfs_image(directory, "b.adl", {})
+            with resolve_mount(f"{source}:$") as src, resolve_mount(
+                f"{target}:$", writable=True
+            ) as dst:
+                src_meta = src.mount.acorn_meta("$.ALPHA")
+                items = oaknut_internals.collect_copy_items(
+                    src.mount,
+                    "$",
+                    dst_mount=dst.mount,
+                    dst_bare="$",
+                    dst_slash=True,
+                    recursive=True,
+                    wildcards=False,
+                )
+                files = [item for item in items if item["kind"] == "file"]
+                self.assertEqual(sorted(item["dst"] for item in files), ["$.ALPHA", "$.BETA"])
+                for item in oaknut_internals.in_storage_order(src.mount, items):
+                    if item["kind"] == "mkdir":
+                        oaknut_internals.ensure_directory_chain(dst.mount, item["dst"])
+                    else:
+                        oaknut_internals.write_copy_item(
+                            dst.mount, item["dst"], item, False
+                        )
+                self.assertEqual(dst.mount.read_bytes("$.ALPHA"), b"one")
+                copied = dst.mount.acorn_meta("$.ALPHA")
+                self.assertEqual(copied.load_address, src_meta.load_address)
+                self.assertEqual(copied.exec_address, src_meta.exec_address)
+
+    def test_a_single_file_item_carries_the_caller_destination(self) -> None:
+        import tempfile
+
+        from oaknut.disc.mount import resolve_mount
+
+        with tempfile.TemporaryDirectory() as raw:
+            source = self._adfs_image(Path(raw), "a.adl", {"ALPHA": b"one"})
+            with resolve_mount(f"{source}:$") as src:
+                item = oaknut_internals.file_copy_item(src.mount, "$.ALPHA", "GAMES.ALPHA")
+        self.assertEqual(item["kind"], "file")
+        self.assertEqual(item["dst"], "GAMES.ALPHA")
+        self.assertEqual(item["data"], b"one")
+        self.assertIsInstance(item["load"], int)
+
+    def test_overwriting_needs_force(self) -> None:
+        import tempfile
+
+        from oaknut.disc.mount import resolve_mount
+
+        with tempfile.TemporaryDirectory() as raw:
+            source = self._adfs_image(Path(raw), "a.adl", {"ALPHA": b"one"})
+            with resolve_mount(f"{source}:$", writable=True) as src:
+                item = oaknut_internals.file_copy_item(src.mount, "$.ALPHA", "$.ALPHA")
+                with self.assertRaises(DiskError):
+                    oaknut_internals.write_copy_item(src.mount, "$.ALPHA", item, False)
+                oaknut_internals.write_copy_item(src.mount, "$.ALPHA", item, True)
+
+    def test_walk_post_order_lists_children_before_parents(self) -> None:
+        import tempfile
+
+        from oaknut.disc.mount import resolve_mount
+
+        with tempfile.TemporaryDirectory() as raw:
+            source = self._adfs_image(Path(raw), "a.adl", {"ALPHA": b"one"})
+            with resolve_mount(f"{source}:$") as src:
+                self.assertEqual(
+                    list(oaknut_internals.walk_post_order(src.mount, "$")),
+                    ["$.ALPHA", "$"],
                 )
 
-    def test_every_borrowed_symbol_is_callable(self) -> None:
-        from oaknut.disc import cli
-
-        for name in oaknut_internals.BORROWED_SYMBOLS:
-            with self.subTest(symbol=name):
-                self.assertTrue(callable(getattr(cli, name)))
-
-    def test_public_names_are_bound_to_the_borrowed_symbols(self) -> None:
-        from oaknut.disc import cli
-
-        expected = {
-            "file_copy_item": "_file_item",
-            "collect_copy_items": "_collect_copy_items",
-            "in_storage_order": "_in_global_storage_order",
-            "ensure_directory_chain": "_ensure_dir_chain",
-            "write_copy_item": "_write_copy_item",
-            "walk_post_order": "_walk_post_order_mount",
-            "natural_name_key": "_natural_name_key",
-        }
-        for public, private in expected.items():
-            with self.subTest(name=public):
-                self.assertIs(
-                    getattr(oaknut_internals, public),
-                    getattr(cli, private),
-                )
-
-    def test_the_declared_symbol_list_matches_what_is_re_exported(self) -> None:
-        """BORROWED_SYMBOLS is the contract the upgrade check reads; keep it honest."""
+    def test_the_natural_key_sorts_numbers_and_ignores_case(self) -> None:
+        names = ["file10", "File2", "file1"]
         self.assertEqual(
-            sorted(oaknut_internals.BORROWED_SYMBOLS),
-            sorted(_private_oaknut_imports(ADAPTER)),
+            sorted(names, key=oaknut_internals.natural_name_key),
+            ["file1", "File2", "file10"],
         )
 
     def test_no_other_module_reaches_into_the_private_oaknut_api(self) -> None:
